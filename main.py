@@ -45,7 +45,9 @@ def main():
                 if a.collides_with(s):
                     log_event("asteroid_shot")
                     s.kill()
-                    a.kill()
+                    a1, a2 = a.split()
+                    af.spawn(a1.radius, a1.position, a1.velocity)
+                    af.spawn(a2.radius, a2.position, a2.velocity)
             
         for d in drawable:
             d.draw(screen)
